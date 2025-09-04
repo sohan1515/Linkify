@@ -13,13 +13,7 @@ connectToDB();
 // use to parse json
 app.use(express.json()); 
 
-// serve static frontend
-app.use(express.static('public'));
-
-// api routes
-app.use("/api/url", UrlRouter);
-
-// short url redirect route
 app.get('/:shortUrl', redirectToUrl);
+app.use("/api/url", UrlRouter);
 
 app.listen(PORT, () => console.log(`server is start at port ${PORT}`))

@@ -18,6 +18,31 @@ export async function generateShortUrl(req, res) {
   }
 };
 
+export async function getAllUrls(req, res) {
+  try {
+    const urls = await UserModel.find({}).sort({ createdAt: -1 });
+    res.status(200).json(urls);
+  } catch(error) {
+    return res.status(500).send({ message : `Error fetching URLs: ${error.message}`});
+  }
+};
+
+export async function deleteUrl(req, res) {
+  try {
+    const { shortUrl } = req.params;
+    if(!shortUrl) return res.status(400).send({ message : "Short URL is required" });
+    
+    const deletedUrl = await UserModel.findOneAndDelete({ shortUrl: shortUrl });
+    if(!deletedUrl) {
+      return res.status(404).send({ message : "URL not found" });
+    }
+    
+    res.status(200).send({ message : "URL deleted successfully" });
+  } catch(error) {
+    return res.status(500).send({ message : `Error deleting URL: ${error.message}`});
+  }
+};
+
 export async function redirectToUrl(req, res){
   try {
     const { shortUrl } = req.params;
